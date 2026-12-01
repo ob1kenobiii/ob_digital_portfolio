@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPM Case Study - Red-Corner Residences Process Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Top Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html#projects" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium inline-flex items-center">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Portfolio
+            </a>
+            <span class="text-xs bg-rose-50 text-rose-700 font-semibold px-2.5 py-1 rounded-md border border-rose-100">
+                <i class="fa-solid fa-diagram-next mr-1"></i> Business Process Management
+            </span>
+        </div>
+    </nav>
+
+    <!-- Case Study Header -->
+    <header class="bg-white py-12 border-b border-gray-100">
+        <div class="max-w-3xl mx-auto px-4">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Red-Corner Residences: Business Process Analysis & KPI Modeling</h1>
+            <p class="text-gray-500 text-base mb-6">Mapping cross-channel reservation workflows through BPMN Swimlane diagrams and establishing a 9-metric performance framework to transition from reactive to proactive operations.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="bg-rose-100 text-rose-800 px-3 py-1 rounded-full">BPM (ISMC132)</span>
+                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">BPMN Swimlane Modeling</span>
+                <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full">KPI & Metrics Design</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Narrative Content -->
+    <article class="max-w-3xl mx-auto px-4 py-12 space-y-10">
+        
+        <!-- 1. The Process Bottleneck -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-triangle-exclamation text-rose-500 mr-2"></i>1. As-Is Process & Operational Friction</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                Red-Corner Residences operates a 3-storey hospitality and residential establishment in Naga City, accommodating long-term boarders on the third floor and daily-rate guests on the second floor[cite: 50]. Customers book rooms through four channels: walk-ins, Facebook messaging, Agoda, and Airbnb[cite: 50]. Through stakeholder interviews and process mapping, we identified core systemic gaps:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 text-sm text-gray-600">
+                <li><strong>Siloed Channel Handoffs:</strong> The owner personally monitors online OTA bookings (Agoda/Airbnb), while front-desk receptionists manage walk-ins and direct inquiries—creating communication delays that expose the business to double-booking risks.</li>
+                <li><strong>Paper-Dependent Registration:</strong> Regardless of whether a guest books digitally or in person, receptionists require manual hard-copy registration forms and manual availability updates across platforms.</li>
+                <li><strong>Reactive Decision-Making:</strong> Without formal process monitoring or historical performance tracking, management relies on reactive adjustments rather than continuous process improvement[cite: 50].</li>
+            </ul>
+        </section>
+
+        <!-- 2. BPMN Swimlane Modeling -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-sliders text-indigo-500 mr-2"></i>2. Cross-Functional Swimlane Architecture</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                To visualize handoffs and isolate latency points, our team constructed an end-to-end <strong>Booking Swimlane Diagram</strong> mapping interactions across three primary process lanes:
+            </p>
+            <div class="grid md:grid-cols-3 gap-4 text-sm text-gray-600">
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-900 mb-1 flex items-center"><i class="fa-solid fa-globe text-blue-500 mr-1.5"></i> Agoda / Airbnb</h4>
+                    Handles automated room display, digital billing prompts, online payment capture, and real-time availability synchronization[cite: 51, 52].
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-900 mb-1 flex items-center"><i class="fa-solid fa-user text-emerald-500 mr-1.5"></i> Customer</h4>
+                    Initiates either direct consultation or OTA selection, completes registration details, settles payment, or revises room requests[cite: 51, 52].
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-900 mb-1 flex items-center"><i class="fa-solid fa-bell-concierge text-rose-500 mr-1.5"></i> Receptionist</h4>
+                    Manages direct inquiries, verifies room availability, processes walk-in payments, and manually updates external OTA inventories[cite: 51, 52].
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Proposed KPI Framework -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-gauge-high text-amber-500 mr-2"></i>3. Proposed 9-KPI Measurement Framework</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                To establish continuous process governance, we engineered nine Key Performance Indicators paired with concrete tracking methodologies (Google Analytics, Hotjar, audit logs, and probit cancellation modeling)[cite: 53, 55, 57]:
+            </p>
+            <div class="bg-gray-900 text-gray-100 p-5 rounded-xl border border-gray-800 space-y-2.5 text-xs md:text-sm font-mono">
+                <p class="text-rose-400 font-bold text-xs uppercase tracking-wider mb-2">// Process Efficiency & Quality Metrics</p>
+                <p><span class="text-indigo-400">01. Booking Cycle Time:</span> Duration from initial inquiry to payment confirmation across online and walk-in funnels[cite: 53, 55].</p>
+                <p><span class="text-indigo-400">02. Booking Throughput Rate:</span> Volume of confirmed reservations per timeframe vs. abandoned inquiries[cite: 53, 55].</p>
+                <p><span class="text-indigo-400">03. Confirmation Error Rate:</span> Percentage of bookings impacted by double-booking or payment discrepancies[cite: 53, 55].</p>
+                <p><span class="text-indigo-400">04. Room Availability Rate:</span> Real-time ratio of vacant vs. occupied rooms across daily, weekly, and seasonal windows[cite: 53, 56].</p>
+                <p class="text-emerald-400 font-bold text-xs uppercase tracking-wider pt-3 mb-2">// Revenue & Customer Experience Metrics</p>
+                <p><span class="text-indigo-400">05. RevPAR:</span> Average Revenue per Available Room segmented by room tier to guide dynamic pricing[cite: 54, 57].</p>
+                <p><span class="text-indigo-400">06. Channel Distribution:</span> Booking share across direct channels vs. commission-based OTAs (Agoda/Airbnb)[cite: 54, 56].</p>
+                <p><span class="text-indigo-400">07. Cancellation Rate:</span> Historical cancellation probability modeled by booking lead time and source[cite: 54, 57].</p>
+                <p><span class="text-indigo-400">08. CSAT Score:</span> Post-stay guest satisfaction aggregated from surveys and OTA review ratings[cite: 53, 56].</p>
+                <p><span class="text-indigo-400">09. Customer Lifetime Value (CLV):</span> Repeat booking frequency and average purchase value per guest[cite: 54, 57].</p>
+            </div>
+        </section>
+
+        <!-- 4. Confidentiality & Ethical Note -->
+        <section class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+            <h3 class="text-gray-900 font-bold mb-2 flex items-center text-sm uppercase tracking-wide">
+                <i class="fa-solid fa-shield-halved text-indigo-600 mr-2"></i> Business Confidentiality & Research Ethics
+            </h3>
+            <p class="text-xs md:text-sm leading-relaxed text-gray-600">
+                Process workflows and operational observations were gathered with informed owner consent for academic business process evaluation. No proprietary financial ledgers, private customer registration records, or sensitive personal data are disclosed in this case study.
+            </p>
+        </section>
+
+    </article>
+
+    <!-- Academic Portfolio Footer -->
+    <footer class="bg-gray-100 text-center py-8 border-t border-gray-200 text-xs text-gray-400">
+        &copy; 2026 Academic Business Process Management Portfolio Submission.
+    </footer>
+
+</body>
+</html>
