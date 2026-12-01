@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMS Case Study - Student Attendance Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Top Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html#projects" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium inline-flex items-center">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Portfolio
+            </a>
+            <span class="text-xs bg-purple-50 text-purple-700 font-semibold px-2.5 py-1 rounded-md border border-purple-100">
+                <i class="fa-solid fa-database mr-1"></i> Relational Database Design
+            </span>
+        </div>
+    </nav>
+
+    <!-- Case Study Header -->
+    <header class="bg-white py-12 border-b border-gray-100">
+        <div class="max-w-3xl mx-auto px-4">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">SAMS: Student Attendance Management System</h1>
+            <p class="text-gray-500 text-base mb-6">Digitizing university classroom monitoring through a normalized Oracle SQL relational database architecture and automated policy enforcement.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full">Information Management (CSDC104)</span>
+                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Oracle SQL Schema</span>
+                <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">Enterprise Data Modeling</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Narrative Content -->
+    <article class="max-w-3xl mx-auto px-4 py-12 space-y-10">
+        
+        <!-- The Problem Context -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-triangle-exclamation text-red-500 mr-2"></i>1. The Operational Bottleneck</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                Ateneo de Naga University's Department of Computer Science relies on physical attendance booklets managed by student beadles and co-beadles under the Office of Student Affairs (OSA). While functional for small cohorts, this manual process introduces severe operational vulnerabilities:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 text-sm text-gray-600">
+                <li><strong>Labor-Intensive Summarization:</strong> Daily entries must be manually tallied and transcribed from physical booklets to digital records at the end of reporting cycles, creating heavy administrative overhead for faculty and beadles.</li>
+                <li><strong>Delayed Academic Warnings:</strong> Without real-time aggregation, students approaching maximum absence limits (Absence due to Failure / AF) often miss timely interventions.</li>
+                <li><strong>Lack of Audit Transparency:</strong> Students have no direct visibility into their logged tardiness or absences, leading to delayed disputes and manual record reconciliation with the OSA.</li>
+            </ul>
+        </section>
+
+        <!-- Database Architecture & Business Rules -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-sitemap text-purple-500 mr-2"></i>2. Relational Database Architecture</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                To replace paper booklets with a scalable, single-source-of-truth repository, our team designed a normalized 11-table relational schema in <strong>Oracle SQL</strong> tailored to university governance rules:
+            </p>
+            <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-600 mb-4">
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-900 mb-1 flex items-center"><i class="fa-solid fa-user-lock text-purple-500 mr-1.5"></i> Role-Based Governance</h4>
+                    Enforces strict access control across <code>Role</code> and <code>Account</code> tables using domain constraints limiting system privileges exclusively to <em>beadle</em>, <em>co-beadle</em>, and <em>faculty</em> roles.
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-900 mb-1 flex items-center"><i class="fa-solid fa-network-wired text-blue-500 mr-1.5"></i> Academic Entity Hierarchy</h4>
+                    Links <code>Department</code>, <code>Course</code>, <code>Subject</code>, <code>Room</code>, and composite-keyed <code>Section</code> tables to model complex university schedules without data redundancy.
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-900 mb-1 flex items-center"><i class="fa-solid fa-laptop-file text-emerald-500 mr-1.5"></i> Multi-Modal Attendance Tracking</h4>
+                    Captures <em>onsite</em>, <em>online</em>, and <em>asynchronous</em> learning modalities alongside status checks (<em>present</em>, <em>absent</em>, <em>late</em>), minutes late, and absence justifications.
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-900 mb-1 flex items-center"><i class="fa-solid fa-bell text-amber-500 mr-1.5"></i> Automated Policy Rules</h4>
+                    Automates university attendance logic—such as converting every three tardy arrivals into one absence and triggering Gbox/OSA alerts prior to AF status.
+                </div>
+            </div>
+        </section>
+
+        <!-- SQL Schema Snapshot -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-code text-indigo-500 mr-2"></i>3. Core Schema Implementation (Oracle SQL)</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                Data integrity is enforced directly at the database layer using composite primary keys, foreign key referential actions, and `CHECK` constraints to prevent invalid attendance states:
+            </p>
+            <div class="bg-gray-900 text-gray-100 p-5 rounded-xl border border-gray-800 overflow-x-auto text-xs font-mono leading-relaxed">
+<pre><span class="text-purple-400">CREATE TABLE</span> Attendance (
+    Attendance_ID       <span class="text-blue-300">NUMBER(4)</span> <span class="text-purple-400">NOT NULL</span>,
+    Learning_Modality   <span class="text-blue-300">VARCHAR2(20)</span> <span class="text-purple-400">NOT NULL CHECK</span> (Learning_Modality <span class="text-purple-400">IN</span> (<span class="text-emerald-300">'onsite'</span>, <span class="text-emerald-300">'online'</span>, <span class="text-emerald-300">'asynchronous'</span>)),
+    Current_Date        <span class="text-blue-300">DATE</span> <span class="text-purple-400">NOT NULL</span>,
+    Minutes_Late        <span class="text-blue-300">NUMBER(2)</span>,
+    Reason_for_Absence  <span class="text-blue-300">VARCHAR2(100)</span>,
+    Remark              <span class="text-blue-300">VARCHAR2(20)</span> <span class="text-purple-400">NOT NULL CHECK</span> (Remark <span class="text-purple-400">IN</span> (<span class="text-emerald-300">'present'</span>, <span class="text-emerald-300">'absent'</span>, <span class="text-emerald-300">'late'</span>)),
+    Student_ID          <span class="text-blue-300">NUMBER(10)</span> <span class="text-purple-400">NOT NULL</span>,
+    Enrolled_Subject_ID <span class="text-blue-300">NUMBER(4)</span> <span class="text-purple-400">NOT NULL</span>,
+    <span class="text-purple-400">FOREIGN KEY</span> (Enrolled_Subject_ID) <span class="text-purple-400">REFERENCES</span> Enrolled_Subject(Enrolled_Subject_ID),
+    <span class="text-purple-400">FOREIGN KEY</span> (Student_ID) <span class="text-purple-400">REFERENCES</span> Student(Student_ID),
+    <span class="text-purple-400">PRIMARY KEY</span> (Attendance_ID, Enrolled_Subject_ID, Student_ID)
+);</pre>
+            </div>
+        </section>
+
+        <!-- Confidentiality & Data Ethics -->
+        <section class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+            <h3 class="text-gray-900 font-bold mb-2 flex items-center text-sm uppercase tracking-wide">
+                <i class="fa-solid fa-user-shield text-indigo-600 mr-2"></i> Data Privacy & Academic Integrity Note
+            </h3>
+            <p class="text-xs md:text-sm leading-relaxed text-gray-600">
+                All student names, ID numbers, faculty profiles, and login credentials populated during SQL database testing are synthetic, anonymized test records created solely to validate referential integrity and query behavior without exposing actual institutional student data.
+            </p>
+        </section>
+
+    </article>
+
+    <!-- Academic Portfolio Footer -->
+    <footer class="bg-gray-100 text-center py-8 border-t border-gray-200 text-xs text-gray-400">
+        &copy; 2026 Academic Information Management Portfolio Submission.
+    </footer>
+
+</body>
+</html>
