@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSNHS SIS Case Study - Enterprise Information Systems Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Top Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html#projects" class="text-indigo-600 hover:text-indigo-800 text-sm font-medium inline-flex items-center">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Back to Portfolio
+            </a>
+            <span class="text-xs bg-indigo-50 text-indigo-700 font-semibold px-2.5 py-1 rounded-md border border-indigo-100">
+                <i class="fa-solid fa-diagram-project mr-1"></i> Enterprise IS Capstone
+            </span>
+        </div>
+    </nav>
+
+    <!-- Case Study Header -->
+    <header class="bg-white py-12 border-b border-gray-100">
+        <div class="max-w-3xl mx-auto px-4">
+            <div class="inline-block bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded mb-3">
+                B.S. Information Systems Capstone • Ateneo de Naga University (Dec 2026)
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Designing a Student Information Systems Plan for Camarines Sur National High School</h1>
+            <p class="text-gray-500 text-base mb-6">An offline-first, privacy-by-design enterprise IS blueprint unifying Registrar, Guidance, Academic Records, and School Clinic workflows across ~10,000 students at CSNHS Main Campus and Liboton Annex.</p>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                <span class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">Enterprise Architecture</span>
+                <span class="bg-teal-100 text-teal-800 px-3 py-1 rounded-full">PostgreSQL RLS & RBAC</span>
+                <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Offline-First PWA</span>
+                <span class="bg-rose-100 text-rose-800 px-3 py-1 rounded-full">RA 10173 Compliance</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Narrative Content -->
+    <article class="max-w-3xl mx-auto px-4 py-12 space-y-10">
+        
+        <!-- 1. Context & Problem Statement -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-bullseye text-indigo-600 mr-2"></i>1. Institutional Context & Core Bottlenecks</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                Camarines Sur National High School (CSNHS)—one of the largest public secondary schools in the Bicol Region—manages approximately <strong>10,000 students</strong> across 8 Junior High School programs and 14 Senior High School elective clusters on two campuses (Peñafrancia Main and Liboton Annex). While DepEd mandates national portals like LIS and eBEIS, they do not support daily operations, forcing offices into fragmented paper silos and standalone spreadsheets.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 text-center">
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                    <span class="block text-2xl font-extrabold text-indigo-600 mb-1">10,000+</span>
+                    <span class="text-xs font-medium text-gray-600">Students Tracked (Gr. 7–12)</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                    <span class="block text-2xl font-extrabold text-teal-600 mb-1">3–5 Days</span>
+                    <span class="text-xs font-medium text-gray-600">Legacy SF10 Request Queue</span>
+                </div>
+                <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+                    <span class="block text-2xl font-extrabold text-gray-900 mb-1">PHP 384K</span>
+                    <span class="text-xs font-medium text-gray-600">Total Hardware CapEx (Zero Licensing)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Enterprise Architecture & Functional Domains -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-sitemap text-teal-600 mr-2"></i>2. Unified LRN-Anchored Architecture</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                Using DepEd's invariant 12-digit <strong>Learner Reference Number (LRN)</strong> as the primary key, the plan integrates four functional domains into a single normalized PostgreSQL relational database aligned with TOGAF and DepEd's Basic Education Monitoring and Evaluation Framework (BEMEF EM 4):
+            </p>
+            <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-600">
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-900 mb-2 flex items-center"><i class="fa-solid fa-user-graduate text-indigo-500 mr-1.5"></i> Registrar & Academic Records</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-xs">
+                        <li>Automated SF1–SF6, SF9, and SF10 generation from teacher inputs</li>
+                        <li>Temporary enrollee flagging and document tracking</li>
+                        <li>Validated export packages for manual DepEd LIS/eBEIS uploads</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                    <h4 class="font-bold text-gray-900 mb-2 flex items-center"><i class="fa-solid fa-heart-pulse text-rose-500 mr-1.5"></i> Guidance & School Clinic</h4>
+                    <ul class="list-disc pl-5 space-y-1 text-xs">
+                        <li>ZipGrade CSV import & automated composite placement scoring</li>
+                        <li>Encrypted digital IIRF, counseling plans, and CAR/CICL case logs</li>
+                        <li>50–80 daily clinic logs, WHO 2007 BMI/HFA (SF8), & SARDO alerts</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Technical Stack, Security & Offline Resilience -->
+        <section>
+            <h2 class="text-xl font-bold text-gray-900 mb-3"><i class="fa-solid fa-shield-halved text-amber-500 mr-2"></i>3. Privacy-by-Design & Offline-First Infrastructure</h2>
+            <p class="text-gray-600 leading-relaxed mb-4">
+                To operate reliably despite weak Wi-Fi at the Liboton Annex while protecting sensitive student health and counseling data under the <strong>Data Privacy Act of 2012 (RA 10173)</strong>, the architecture uses zero-licensing open-source enterprise standards:
+            </p>
+            <div class="bg-gray-900 text-gray-100 p-5 rounded-xl border border-gray-800 space-y-2.5 text-xs md:text-sm font-mono">
+                <p class="text-teal-400 font-bold text-xs uppercase tracking-wider mb-2">// Infrastructure, Security & Resilience Specs</p>
+                <p><span class="text-indigo-400">● Database & RBAC:</span> PostgreSQL 16+ with native Row-Level Security (RLS), pgcrypto, and parameter-redacted pgAudit logging.</p>
+                <p><span class="text-indigo-400">● Encryption:</span> Application-layer AES-256-GCM for sensitive Guidance/Clinic notes; WebCrypto-encrypted IndexedDB cache for offline entries.</p>
+                <p><span class="text-indigo-400">● Network & Backup:</span> Main-to-Liboton IPsec VPN tunnel, VLAN 10/20/30 isolation, and 3-2-1 backup (Intel Xeon E-2436 server, Synology DS923+ NAS, S3 cold storage).</p>
+                <p><span class="text-indigo-400">● Recovery Targets:</span> RPO = 0 for locally cached PWA entries | RTO &lt; 15 minutes for server restoration.</p>
+            </div>
+        </section>
+
+        <!-- 4. Phased Implementation & Governance -->
+        <section class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+            <h3 class="text-gray-900 font-bold mb-2 flex items-center text-sm uppercase tracking-wide">
+                <i class="fa-solid fa-layer-group text-indigo-600 mr-2"></i> 4-Phase Dependency-Driven Roadmap
+            </h3>
+            <p class="text-xs md:text-sm leading-relaxed text-gray-600 mb-3">
+                Structured across 11 agile sprints with a 4-tier ECTVL data migration plan (retaining 1902–2011 paper SF10 archives for on-demand digitization):
+            </p>
+            <ol class="list-decimal pl-5 space-y-1 text-xs text-gray-600">
+                <li><strong>Phase 1:</strong> Testing & Placement, IIRF Intake, Registrar Enrollment & Core RBAC</li>
+                <li><strong>Phase 2:</strong> Academic Records (Subject-Level Grading & DepEd School Forms Engine)</li>
+                <li><strong>Phase 3:</strong> Guidance Case Management (Encrypted Counseling, CAR/CICL & Follow-ups)</li>
+                <li><strong>Phase 4:</strong> School Clinic (Health Consultations, SF8 Automation & SARDO Early-Warning Triggers)</li>
+            </ol>
+        </section>
+
+    </article>
+
+    <!-- Academic Portfolio Footer -->
+    <footer class="bg-gray-100 text-center py-8 border-t border-gray-200 text-xs text-gray-400">
+        &copy; 2026 Jearevh F. Natividad & Ophelia Bianca R. Prilles • Ateneo de Naga University.
+    </footer>
+
+</body>
+</html>
